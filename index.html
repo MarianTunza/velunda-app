@@ -19,6 +19,7 @@
 <link rel="alternate" hreflang="es" href="https://www.getvelunda.com/es/">
 <link rel="alternate" hreflang="fr" href="https://www.getvelunda.com/fr/">
 <link rel="alternate" hreflang="de" href="https://www.getvelunda.com/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.getvelunda.com/pt-br/">
 <link rel="alternate" hreflang="x-default" href="https://www.getvelunda.com/">
 <script type="application/ld+json">
 {
@@ -136,8 +137,6 @@
   .book-story .stack { top: calc(50vh - 320px); max-width: none; aspect-ratio: 1600 / 1227; }
   .book-story .step .inline { max-width: 100%; }
 
-  /* iPad and Apple Pencil. */
-  .pad { width: 100%; margin: 56px auto 0; max-width: 1000px; }
 
   /* Privacy. */
   .private { text-align: center; }
@@ -219,6 +218,8 @@
   .private-grid .phone { width: 100%; max-width: 300px; justify-self: center; }
   .private-grid .cards { grid-template-columns: 1fr 1fr; margin-top: 0; }
   .book-story .stack { aspect-ratio: 3000 / 2000; }
+  /* The iPad story: a frame of 3000 by 2300. */
+  .ipad-frame .stack { aspect-ratio: 3000 / 2300; }
   @media (max-width: 860px) {
     .private-grid { grid-template-columns: 1fr; gap: 40px; }
     .private-grid .phone { max-width: 240px; }
@@ -269,43 +270,125 @@
     <div class="intro">
       <div class="eyebrow">A day with Velunda</div>
       <h2 class="serif">A few minutes a day, kept for years.</h2>
-      <p>Each morning there’s a question to start from, and another if it doesn’t fit. Templates help with mornings, evenings, hard days and big decisions, so there’s always somewhere to begin.</p>
+      <p>Each morning there’s a question to start from, another if it doesn’t fit, or none at all if you’d rather. Templates help with mornings, evenings, hard days and big decisions, so there’s always somewhere to begin.</p>
     </div>
 
     <!-- The phone stays put while the words go by; only its screen changes. -->
     <div class="story">
       <div class="steps">
         <div class="step" data-screen="0">
+          <p class="time"><b>Morning</b>On your Home Screen</p>
+          <h3 class="serif">Begin from anywhere.</h3>
+          <p>Today’s question waits on your Home Screen, and a tap opens the page. From Control Center, the Lock Screen or the Action button, record a voice note, add a memory or close the day. Widgets never show what you’ve written.</p>
+          <img class="inline" src="images/v11/phone-widgets.webp" alt="Velunda’s widgets on the Home Screen: today’s question, On This Day and the days written this month" width="1470" height="3000" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="1">
           <p class="time"><b>Any time</b>Words, photos, voice</p>
           <h3 class="serif">Write it, show it, or just say it.</h3>
           <p>Add up to ten photos to a page, and Velunda notes the town each one was taken in. No time to type? Press record, and Velunda can write out what you said, right on your device.</p>
           <img class="inline" src="images/v11/phone-page.webp" alt="A page about a walk round a lake, with a voice recording and three autumn photos" width="1470" height="3000" loading="lazy" decoding="async">
         </div>
-        <div class="step" data-screen="1">
-          <p class="time"><b>Evening</b>9:15 PM</p>
+        <div class="step" data-screen="2">
+          <p class="time"><b>Evening</b></p>
           <h3 class="serif">Let the day go.</h3>
-          <p>Four short questions before bed, and you can skip any of them. Write a word or a page: either way, the day is kept.</p>
+          <p>Four short questions before bed, and you can skip any of them, or turn them off in Settings. Write a word or a page: either way, the day is kept.</p>
           <img class="inline" src="images/v11/phone-close.webp" alt="Close the day: what stood out about today?" width="1470" height="3000" loading="lazy" decoding="async">
         </div>
-        <div class="step" data-screen="2">
+        <div class="step" data-screen="3">
           <p class="time"><b>Years later</b>On the same day</p>
           <h3 class="serif">The past comes back on its own.</h3>
           <p>Write down a memory with the day it really happened: your first flat, a summer long ago. Each year on that date, Velunda brings it back.</p>
           <img class="inline" src="images/v11/phone-memory.webp" alt="A memory from November 13, 2020: the day we got the keys" width="1470" height="3000" loading="lazy" decoding="async">
         </div>
-        <div class="step" data-screen="3">
+        <div class="step" data-screen="4">
           <p class="time"><b>Look Back</b>Every trip, every town</p>
           <h3 class="serif">Every trip, on one map.</h3>
           <p>Places gathers your pages town by town. Tap a pin and you’re back on that beach, that street, that lake.</p>
-          <img class="inline" src="images/v11/phone-places.webp" alt="Places: pages on a map, in Windermere, Brighton and Lisbon" width="1470" height="3000" loading="lazy" decoding="async">
+          <img class="inline" src="images/v11/phone-places.webp" alt="Places: pages on a map, in Windermere and Lisbon" width="1470" height="3000" loading="lazy" decoding="async">
         </div>
       </div>
       <div class="screen" aria-hidden="true">
         <div class="stack">
-          <img class="on" src="images/v11/phone-page.webp" alt="" width="1470" height="3000" decoding="async">
+          <img class="on" src="images/v11/phone-widgets.webp" alt="" width="1470" height="3000" decoding="async">
+          <img src="images/v11/phone-page.webp" alt="" width="1470" height="3000" decoding="async">
           <img src="images/v11/phone-close.webp" alt="" width="1470" height="3000" decoding="async">
           <img src="images/v11/phone-memory.webp" alt="" width="1470" height="3000" decoding="async">
           <img src="images/v11/phone-places.webp" alt="" width="1470" height="3000" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journal">
+    <div class="intro">
+      <div class="eyebrow">As the months go by</div>
+      <h2 class="serif">Years of pages, easy to find again.</h2>
+      <p>Every page you write finds its place in its month, and any month is a tap away.</p>
+    </div>
+
+    <div class="story">
+      <div class="steps">
+        <div class="step" data-screen="0">
+          <p class="time"><b>Journal</b>Month by month</p>
+          <h3 class="serif">Every month opens on a photo.</h3>
+          <p>Each month opens over one of its own photos, with how many pages it holds. Your days run down a line beneath it, the important ones marked.</p>
+          <img class="inline" src="images/v11/phone-journal.webp" alt="The October chapter over a photo of the woods, with the days of the month below" width="1470" height="3000" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="1">
+          <p class="time"><b>Any month</b>One tap</p>
+          <h3 class="serif">Any month, in a tap.</h3>
+          <p>Tap the month at the top and every month of your journal is there, each with its number of pages. Choose one and you’re there.</p>
+          <img class="inline" src="images/v11/phone-months.webp" alt="Go to Month: every month of the journal with its number of pages" width="1470" height="3000" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="stack">
+          <img class="on" src="images/v11/phone-journal.webp" alt="" width="1470" height="3000" loading="lazy" decoding="async">
+          <img src="images/v11/phone-months.webp" alt="" width="1470" height="3000" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ipad">
+    <div class="center">
+      <div class="eyebrow">iPad and Apple Pencil</div>
+      <h2 class="serif">Room to write. Space to draw.</h2>
+    </div>
+    <!-- The iPad stays put while the words go by. -->
+    <div class="story book-story ipad-frame">
+      <div class="steps">
+        <div class="step" data-screen="0">
+          <p class="time"><b>The month</b></p>
+          <h3 class="serif">A whole month, at a glance.</h3>
+          <p>Your days on the left, the month opening beside them: its photos and the pages that mattered most. All of October, laid out before you.</p>
+          <img class="inline" src="images/v11/ipad-journal.webp" alt="The journal on iPad: the days of October on the left, and the month beside them with its photos and kept pages" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="1">
+          <p class="time"><b>A page</b></p>
+          <h3 class="serif">Step into a day. Keep the month close.</h3>
+          <p>Open any page and the month waits beside it, so one day leads you gently to the next.</p>
+          <img class="inline" src="images/v11/ipad-page.webp" alt="The woods in October open on iPad, with the days of October still on the left" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="2">
+          <p class="time"><b>Writing</b></p>
+          <h3 class="serif">Room for everything you want to say.</h3>
+          <p>Hide the list and the page is yours, edge to edge. Just you, the quiet and what you’re writing.</p>
+          <img class="inline" src="images/v11/ipad-write.webp" alt="The long way round the lake, a long page open across the whole iPad screen" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="3">
+          <p class="time"><b>Drawing</b></p>
+          <h3 class="serif">A pencil for days without words.</h3>
+          <p>On days when words won’t come, pick up Apple Pencil. The drawing stays with the page and ends up in your book.</p>
+          <img class="inline" src="images/v11/ipad-drawing.webp" alt="Tulips in a vase, drawn on iPad" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="stack">
+          <img class="on" src="images/v11/ipad-journal.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
+          <img src="images/v11/ipad-page.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
+          <img src="images/v11/ipad-write.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
+          <img src="images/v11/ipad-drawing.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -356,14 +439,6 @@
     </div>
   </section>
 
-  <section>
-    <div class="center">
-      <div class="eyebrow">iPad and Apple Pencil</div>
-      <h2 class="serif">Room to write. Space to draw.</h2>
-      <p>On iPad, the page has room to breathe. And on days when words won’t come, pick up Apple Pencil: the drawing stays with the page and ends up in your book.</p>
-    </div>
-    <img class="pad" src="images/v11/ipad-drawing.webp" alt="Tulips in a vase, drawn on iPad" width="3000" height="2300" loading="lazy" decoding="async">
-  </section>
 
   <section id="privacy" class="private">
     <div class="eyebrow">Private by design</div>
@@ -418,6 +493,12 @@
         <p>Yes, through iCloud, when both devices are signed in to the same Apple Account.</p>
       </details>
       <details>
+        <summary>What if I change, lose or break my phone?</summary>
+        <p><b>If you use iCloud,</b> nothing is lost. Sign in to your new iPhone with the same Apple Account, open Velunda, and your journal is back.</p>
+        <p><b>If you don’t,</b> your journal lives only on that phone. It’s kept in the phone’s own backup, and you can also export a copy from Velunda at any time.</p>
+        <p><b>Your purchase</b> comes with you. Velunda usually unlocks on its own on the new phone; if it doesn’t, go to Settings &gt; Restore Purchase.</p>
+      </details>
+      <details>
         <summary>Are my photos and recordings uploaded anywhere?</summary>
         <p>Only to your own iCloud, encrypted, if you use it. Recordings are written out on your device, and the audio never leaves it otherwise. To name the town a photo was taken in, Velunda asks Apple Maps about its location and keeps only the town; you can turn that off in Settings.</p>
       </details>
@@ -427,7 +508,7 @@
       </details>
       <details>
         <summary>Which languages does it speak?</summary>
-        <p>English, Italian, Spanish, French and German.</p>
+        <p>English, Italian, Spanish, French, German and Brazilian Portuguese.</p>
       </details>
     </div>
   </section>
@@ -443,7 +524,7 @@
       </div>
       <img class="icon" src="images/icon.png" alt="" width="88" height="88">
       <h2 class="serif">Your story is worth keeping.</h2>
-      <p>Start tonight. The first week is on us.</p>
+      <p>Start with one line. The first week is on us.</p>
       <a class="badge" href="https://apps.apple.com/app/id6822210222"><img src="images/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
     </div>
     <footer>
@@ -454,7 +535,7 @@
     
     
     
-    <nav class="langs" aria-label="Language"><a href="./" hreflang="en" lang="en" aria-current="page">English</a><a href="it/" hreflang="it" lang="it">Italiano</a><a href="es/" hreflang="es" lang="es">Español</a><a href="fr/" hreflang="fr" lang="fr">Français</a><a href="de/" hreflang="de" lang="de">Deutsch</a></nav>
+    <nav class="langs" aria-label="Language"><a href="./" hreflang="en" lang="en" aria-current="page">English</a><a href="it/" hreflang="it" lang="it">Italiano</a><a href="es/" hreflang="es" lang="es">Español</a><a href="fr/" hreflang="fr" lang="fr">Français</a><a href="de/" hreflang="de" lang="de">Deutsch</a><a href="pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a></nav>
     </footer>
   </div>
 </section>

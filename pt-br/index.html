@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6822210222">
+<title>Velunda: diário privado para iPhone e iPad</title>
+<meta name="description" content="Um diário privado para iPhone e iPad: palavras, fotos e a sua voz, lembranças que voltam e o seu ano como um livro de verdade. Sem conta, sem anúncios, sem IA. Sete dias grátis, depois você paga uma vez.">
+<meta name="theme-color" content="#1A1517">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Velunda: diário privado">
+<meta property="og:description" content="Um lugar só seu para escrever, refletir e lembrar. Sem conta, sem anúncios, sem IA.">
+<meta property="og:image" content="https://www.getvelunda.com/images/v11/pt/og.jpg">
+<meta property="og:url" content="https://www.getvelunda.com/pt-br/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.getvelunda.com/pt-br/">
+<link rel="alternate" hreflang="en" href="https://www.getvelunda.com/">
+<link rel="alternate" hreflang="it" href="https://www.getvelunda.com/it/">
+<link rel="alternate" hreflang="es" href="https://www.getvelunda.com/es/">
+<link rel="alternate" hreflang="fr" href="https://www.getvelunda.com/fr/">
+<link rel="alternate" hreflang="de" href="https://www.getvelunda.com/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.getvelunda.com/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://www.getvelunda.com/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Velunda",
+ "alternateName": "Velunda: Private Journal",
+ "url": "https://www.getvelunda.com/pt-br/",
+ "description": "Um diário privado para iPhone e iPad: palavras, fotos e a sua voz, lembranças que voltam e o seu ano como um livro de verdade. Sem conta, sem anúncios, sem IA. Sete dias grátis, depois você paga uma vez.",
+ "applicationCategory": "LifestyleApplication",
+ "operatingSystem": "iOS, iPadOS",
+ "downloadUrl": "https://apps.apple.com/app/id6822210222",
+ "inLanguage": [
+  "en",
+  "it",
+  "es",
+  "fr",
+  "de"
+ ],
+ "image": "https://www.getvelunda.com/images/v11/pt/og.jpg",
+ "author": {
+  "@type": "Person",
+  "name": "Marian Tunza"
+ }
+}
+</script>
+<link rel="icon" href="../images/icon.png">
+<link rel="apple-touch-icon" href="../images/icon.png">
+<style>
+  /* The app's dusk, from the top of the page to the bottom. */
+  :root {
+    --night: #1A1517;
+    --card: #231D1E;
+    --text: #F2EEE8;
+    --secondary: #C2B8AE;
+    --tertiary: #8F867D;
+    --line: rgba(242,238,232,.12);
+    --accent: #E3916F;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--night); color: var(--text);
+    font: 18px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: ui-serif, "New York", Georgia, "Times New Roman", serif; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+  h2 { font-size: 50px; line-height: 1.06; letter-spacing: -.01em; margin: 14px 0 18px; }
+  p { color: var(--secondary); }
+  .badge { display: inline-block; }
+  .badge img { display: block; height: 54px; width: auto; }
+  .note { font-size: 14px; color: var(--tertiary); margin-top: 14px; }
+  img { display: block; max-width: 100%; height: auto; }
+  section { padding-top: 150px; }
+
+  /* Hero: the words on the left, one whole iPhone on the right, under the evening sky. */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      linear-gradient(to bottom, rgba(26,21,23,0) 55%, var(--night)),
+      linear-gradient(90deg, #ECC6AF, #B07763 25%, #7C514B 50%, #4C3740 75%, #1C161A);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; position: relative; z-index: 1; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-size: 21px; font-weight: 500; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  .bar nav { display: flex; gap: 24px; }
+  .bar nav a { color: rgba(242,238,232,.85); text-decoration: none; font-size: 15px; }
+  .hero-grid {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center;
+    padding: 56px 0 96px;
+  }
+  .hero h1 { font-size: 72px; line-height: 1.02; letter-spacing: -.015em; }
+  .hero .lead { font-size: 22px; color: rgba(242,238,232,.9); margin: 22px 0 32px; max-width: 470px; }
+  .hero .note { color: rgba(242,238,232,.72); }
+  .hero .phone { justify-self: center; width: 100%; max-width: 330px; }
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #FFF4EA; opacity: .6; box-shadow: 0 0 6px rgba(255,244,234,.6); }
+  .stars i.s { width: 2px; height: 2px; opacity: .45; }
+
+  /* What it is not. */
+  .nots { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-top: 8px; }
+  .nots span {
+    border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px;
+    font-size: 15px; color: var(--secondary);
+  }
+
+  /* The story of a day: words beside a whole iPhone, sides alternating. */
+  .intro { text-align: center; max-width: 720px; margin: 0 auto; }
+  .intro p { font-size: 19px; }
+  .time { font-size: 14px; color: var(--tertiary); font-variant-numeric: tabular-nums; }
+  .time b { color: var(--accent); font-weight: 600; letter-spacing: .14em; font-size: 12px; text-transform: uppercase; margin-right: 10px; }
+
+  /* The story: words scroll, the phone holds still beside them and its screen changes. */
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; margin-top: 40px; }
+  .step { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; opacity: .3; transition: opacity .5s ease; }
+  .step.on, .no-js .step { opacity: 1; }
+  .step h3 { font-size: 40px; line-height: 1.1; margin: 12px 0 16px; }
+  .step p { font-size: 19px; max-width: 440px; }
+  .step .inline { display: none; }
+  .screen { position: relative; }
+  .stack { position: sticky; top: calc(50vh - 330px); width: 100%; max-width: 320px; margin: 0 auto; aspect-ratio: 760 / 1551; }
+  .stack img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
+  .stack img.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .step, .stack img { transition: none; } }
+
+  /* The book. */
+  .center { text-align: center; max-width: 720px; margin: 0 auto; }
+  .center p { font-size: 19px; }
+  /* The book on iPad, in the app's own preview: the iPad is wide, so it takes more room. */
+  .book-story { grid-template-columns: 3fr 9fr; gap: 40px; }
+  .book-story .stack { top: calc(50vh - 320px); max-width: none; aspect-ratio: 1600 / 1227; }
+  .book-story .step .inline { max-width: 100%; }
+
+
+  /* Privacy. */
+  .private { text-align: center; }
+  .private .lead { font-size: 19px; max-width: 640px; margin: 0 auto; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 52px; text-align: left; }
+  .cards > div {
+    border: 1px solid var(--line); border-radius: 24px; padding: 26px 24px;
+    background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.01));
+  }
+  .cards h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .cards p { font-size: 16px; }
+
+  /* Price: two plain columns, no small print. */
+  .price { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 48px; }
+  .price > div { border: 1px solid var(--line); border-radius: 24px; padding: 30px 28px; background: var(--card); }
+  .price .big { font-size: 34px; line-height: 1.1; margin: 10px 0 12px; }
+  .price p { font-size: 16px; }
+
+  /* Questions. */
+  .faq { max-width: 760px; margin: 44px auto 0; }
+  .faq details { border-top: 1px solid var(--line); padding: 20px 0; }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; font-size: 19px; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq p { font-size: 16px; margin-top: 10px; max-width: 640px; }
+
+  /* Closing: the warm horizon under the last call. */
+  /* Closing: the last call in a panel of the book cover's dusk sky, a horizon at its foot. */
+  .closing { margin-top: 160px; }
+  .dusk {
+    position: relative; overflow: hidden; isolation: isolate;
+    border-radius: 36px; padding: 104px 24px 112px; text-align: center;
+    background: linear-gradient(180deg, #2B2027 0%, #4A3340 22%, #6E4447 44%, #985A4C 64%, #C58466 82%, #E6B497 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 40px 80px -30px rgba(0,0,0,.6);
+  }
+  /* a fine grain, so the sky never bands */
+  .dusk::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .08; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .dusk .stars { z-index: -1; }
+  .dusk .icon { width: 88px; height: 88px; border-radius: 20px; margin: 0 auto; box-shadow: 0 18px 40px rgba(20,10,12,.45); }
+  .dusk h2 { margin-top: 28px; }
+  .dusk p { font-size: 19px; color: rgba(255,247,240,.86); }
+  .dusk .badge { margin-top: 30px; }
+  .dusk .badge img { filter: drop-shadow(0 10px 24px rgba(20,10,12,.35)); }
+  footer {
+    margin-top: 72px; padding: 24px 0 40px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-size: 14px; color: rgba(242,238,232,.75); text-align: left;
+  }
+  footer nav { display: flex; gap: 22px; }
+  footer a { color: var(--text); text-decoration: none; }
+  footer .legal { flex-basis: 100%; font-size: 12px; line-height: 1.5; color: var(--tertiary); }
+
+  @media (max-width: 860px) {
+    section { padding-top: 100px; }
+    .bar nav { display: none; }
+    .hero-grid { grid-template-columns: 1fr; gap: 44px; padding: 32px 0 72px; text-align: center; }
+    .hero h1 { font-size: 46px; }
+    .hero .lead { font-size: 19px; margin: 18px auto 26px; }
+    .hero .phone { max-width: 260px; }
+    h2 { font-size: 36px; }
+            .cards, .price { grid-template-columns: 1fr; }
+    /* On a phone the words and screens simply follow each other. */
+    .story { display: block; margin-top: 0; }
+    .screen { display: none; }
+    .step { min-height: 0; opacity: 1; padding-top: 80px; }
+    .step h3 { font-size: 32px; }
+    .step .inline { display: block; width: 100%; max-width: 260px; margin: 36px auto 0; }
+    .closing { margin-top: 100px; }
+    .dusk { border-radius: 28px; padding: 76px 20px 84px; }
+    footer { justify-content: center; text-align: center; }
+  }
+  /* Privacy: the locked phone beside what keeps it private. */
+  .private-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; margin-top: 56px; text-align: left; }
+  .private-grid .phone { width: 100%; max-width: 300px; justify-self: center; }
+  .private-grid .cards { grid-template-columns: 1fr 1fr; margin-top: 0; }
+  .book-story .stack { aspect-ratio: 3000 / 2000; }
+  /* The iPad story: a frame of 3000 by 2300. */
+  .ipad-frame .stack { aspect-ratio: 3000 / 2300; }
+  @media (max-width: 860px) {
+    .private-grid { grid-template-columns: 1fr; gap: 40px; }
+    .private-grid .phone { max-width: 240px; }
+    .private-grid .cards { grid-template-columns: 1fr; }
+    .book-story .step .inline { max-width: 100%; }
+  }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 10; background: var(--text); color: var(--night); padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 15px; }
+  .skip:focus { top: 12px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .langs { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; margin-top: 14px; font-size: 13px; }
+  .langs a { text-decoration: none; opacity: .75; }
+  .langs a[aria-current] { opacity: 1; font-weight: 600; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<header class="hero">
+  <div class="stars" aria-hidden="true">
+    <i style="left:58%;top:6%"></i><i class="s" style="left:64%;top:18%"></i><i class="s" style="left:71%;top:9%"></i>
+    <i style="left:79%;top:24%"></i><i class="s" style="left:84%;top:7%"></i><i class="s" style="left:90%;top:33%"></i>
+    <i style="left:94%;top:14%"></i><i class="s" style="left:97%;top:28%"></i><i class="s" style="left:75%;top:44%"></i>
+    <i class="s" style="left:88%;top:52%"></i><i class="s" style="left:62%;top:38%"></i><i class="s" style="left:97%;top:60%"></i>
+  </div>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand serif" href="../"><img src="../images/icon.png" alt="" width="32" height="32">Velunda</a>
+      <nav aria-label="Seções"><a href="#day">Um dia</a><a href="#book">O livro</a><a href="#privacy">Privacidade</a><a href="#price">Preço</a><a href="support/">Suporte</a></nav>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1 class="serif">O diário<br>que é só seu.</h1>
+        <p class="lead serif">Palavras, fotos e a sua própria voz, guardadas por anos e lidas por ninguém além de você. No iPhone e no iPad.</p>
+        <a class="badge" href="https://apps.apple.com/app/id6822210222"><img src="../images/app-store-badge-pt.svg" alt="Baixar na App Store" width="162" height="54"></a>
+        <p class="note">Sete dias grátis, depois você paga uma vez. Sem assinatura.</p>
+      </div>
+      <img class="phone" src="../images/v11/pt/phone-today.webp" alt="O Hoje do Velunda: a pergunta do dia e uma página de seis anos atrás" width="1470" height="3000" fetchpriority="high">
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="nots" aria-label="O que o Velunda não tem">
+    <span>Sem conta</span><span>Sem anúncios</span><span>Sem rastreamento</span><span>Sem IA</span><span>Sem assinatura</span><span>Sem sequências</span>
+  </div>
+
+  <section id="day">
+    <div class="intro">
+      <div class="eyebrow">Um dia com o Velunda</div>
+      <h2 class="serif">Alguns minutos por dia, guardados por anos.</h2>
+      <p>Toda manhã há uma pergunta para começar, outra se aquela não servir, ou nenhuma, se você preferir. Os modelos ajudam nas manhãs, nas noites, nos dias difíceis e nas grandes decisões, então sempre há por onde começar.</p>
+    </div>
+
+    <!-- The phone stays put while the words go by; only its screen changes. -->
+    <div class="story">
+      <div class="steps">
+        <div class="step" data-screen="0">
+          <p class="time"><b>De manhã</b>Na tela de início</p>
+          <h3 class="serif">Comece de qualquer lugar.</h3>
+          <p>A pergunta do dia espera por você na tela de início, e um toque abre a página. Pela Central de Controle, pela tela bloqueada ou pelo botão de Ação, grave uma nota de voz, guarde uma lembrança ou feche o dia. Os widgets nunca mostram o que você escreveu.</p>
+          <img class="inline" src="../images/v11/pt/phone-widgets.webp" alt="Os widgets do Velunda na tela de início: a pergunta do dia, Neste dia e os dias escritos neste mês" width="1470" height="3000" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="1">
+          <p class="time"><b>A qualquer hora</b>Palavras, fotos, voz</p>
+          <h3 class="serif">Escreva, mostre ou só fale.</h3>
+          <p>Adicione até dez fotos a uma página, e o Velunda anota a cidade onde cada uma foi tirada. Sem tempo para digitar? Aperte gravar, e o Velunda transcreve o que você disse no próprio aparelho.</p>
+          <img class="inline" src="../images/v11/pt/phone-page.webp" alt="Uma página sobre uma volta pelo lago, com uma gravação de voz e três fotos de outono" width="1470" height="3000" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="2">
+          <p class="time"><b>À noite</b></p>
+          <h3 class="serif">Deixe o dia ir.</h3>
+          <p>Quatro perguntas curtas antes de dormir: dá para pular qualquer uma ou desligá-las nos Ajustes. Escreva uma palavra ou uma página: de um jeito ou de outro, o dia fica guardado.</p>
+          <img class="inline" src="../images/v11/pt/phone-close.webp" alt="Fechar o dia: o que marcou o dia de hoje?" width="1470" height="3000" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="3">
+          <p class="time"><b>Anos depois</b>No mesmo dia</p>
+          <h3 class="serif">O passado volta sozinho.</h3>
+          <p>Anote uma lembrança com o dia em que ela aconteceu de verdade: o primeiro apartamento, um verão de muito tempo atrás. Todo ano, nessa data, o Velunda traz ela de volta.</p>
+          <img class="inline" src="../images/v11/pt/phone-memory.webp" alt="Uma lembrança de 13 de novembro de 2020: o dia em que pegamos as chaves" width="1470" height="3000" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="4">
+          <p class="time"><b>Olhar para trás</b>Cada viagem, cada cidade</p>
+          <h3 class="serif">Todas as viagens num só mapa.</h3>
+          <p>Lugares reúne as suas páginas cidade por cidade. Toque num alfinete e você está de volta àquela praia, àquela rua, àquele lago.</p>
+          <img class="inline" src="../images/v11/pt/phone-places.webp" alt="Lugares: páginas num mapa, em Windermere e Lisboa" width="1470" height="3000" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="stack">
+          <img class="on" src="../images/v11/pt/phone-widgets.webp" alt="" width="1470" height="3000" decoding="async">
+          <img src="../images/v11/pt/phone-page.webp" alt="" width="1470" height="3000" decoding="async">
+          <img src="../images/v11/pt/phone-close.webp" alt="" width="1470" height="3000" decoding="async">
+          <img src="../images/v11/pt/phone-memory.webp" alt="" width="1470" height="3000" decoding="async">
+          <img src="../images/v11/pt/phone-places.webp" alt="" width="1470" height="3000" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journal">
+    <div class="intro">
+      <div class="eyebrow">Com o passar dos meses</div>
+      <h2 class="serif">Anos de páginas, fáceis de reencontrar.</h2>
+      <p>Cada página que você escreve encontra seu lugar no mês dela, e qualquer mês está a um toque.</p>
+    </div>
+
+    <div class="story">
+      <div class="steps">
+        <div class="step" data-screen="0">
+          <p class="time"><b>Diário</b>Mês a mês</p>
+          <h3 class="serif">Cada mês se abre com uma foto.</h3>
+          <p>Cada mês abre sobre uma das suas próprias fotos, com quantas páginas tem. Embaixo, seus dias seguem uma linha, com os importantes marcados.</p>
+          <img class="inline" src="../images/v11/pt/phone-journal.webp" alt="O capítulo de outubro sobre uma foto do bosque, com os dias do mês embaixo" width="1470" height="3000" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="1">
+          <p class="time"><b>Qualquer mês</b>Com um toque</p>
+          <h3 class="serif">Qualquer mês, com um toque.</h3>
+          <p>Toque no mês lá em cima e todos os meses do seu diário aparecem, cada um com suas páginas. Escolha um e pronto, você está lá.</p>
+          <img class="inline" src="../images/v11/pt/phone-months.webp" alt="Ir para um mês: todos os meses do diário com suas páginas" width="1470" height="3000" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="stack">
+          <img class="on" src="../images/v11/pt/phone-journal.webp" alt="" width="1470" height="3000" loading="lazy" decoding="async">
+          <img src="../images/v11/pt/phone-months.webp" alt="" width="1470" height="3000" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ipad">
+    <div class="center">
+      <div class="eyebrow">iPad e Apple Pencil</div>
+      <h2 class="serif">Lugar para escrever. Espaço para desenhar.</h2>
+    </div>
+    <!-- The iPad stays put while the words go by. -->
+    <div class="story book-story ipad-frame">
+      <div class="steps">
+        <div class="step" data-screen="0">
+          <p class="time"><b>O mês</b></p>
+          <h3 class="serif">Um mês inteiro, num só olhar.</h3>
+          <p>Seus dias à esquerda e, ao lado, o mês que se abre: as fotos dele e as páginas que mais importaram. Outubro inteiro, reunido diante de você.</p>
+          <img class="inline" src="../images/v11/pt/ipad-journal.webp" alt="O diário no iPad: os dias de outubro à esquerda e, ao lado, o mês com as fotos e as páginas guardadas" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="1">
+          <p class="time"><b>Uma página</b></p>
+          <h3 class="serif">Entre num dia. O mês fica por perto.</h3>
+          <p>Abra qualquer página e o mês espera ao lado, para que um dia leve você, com calma, ao seguinte.</p>
+          <img class="inline" src="../images/v11/pt/ipad-page.webp" alt="“O bosque em outubro” aberta no iPad, com os dias de outubro ainda à esquerda" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="2">
+          <p class="time"><b>Escrever</b></p>
+          <h3 class="serif">Espaço para tudo o que você quer dizer.</h3>
+          <p>Esconda a lista e a página é sua, de ponta a ponta. Só você, o silêncio e o que você escreve.</p>
+          <img class="inline" src="../images/v11/pt/ipad-write.webp" alt="“A volta longa pelo lago”, uma página longa aberta na tela inteira do iPad" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="3">
+          <p class="time"><b>Desenhar</b></p>
+          <h3 class="serif">Um lápis para os dias sem palavras.</h3>
+          <p>Nos dias em que as palavras não vêm, pegue o Apple Pencil. O desenho fica com a página e vai parar no seu livro.</p>
+          <img class="inline" src="../images/v11/pt/ipad-drawing.webp" alt="Tulipas num vaso, desenhadas no iPad" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="stack">
+          <img class="on" src="../images/v11/pt/ipad-journal.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
+          <img src="../images/v11/pt/ipad-page.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
+          <img src="../images/v11/pt/ipad-write.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
+          <img src="../images/v11/pt/ipad-drawing.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="center">
+      <div class="eyebrow">No fim do ano</div>
+      <h2 class="serif">O seu ano, num livro de verdade.</h2>
+      <p>O Velunda monta tudo o que você escreveu, fotografou e desenhou num livro para imprimir, encadernar e guardar na estante. Role para folhear um.</p>
+    </div>
+    <!-- The book stays put while the words go by; its page turns. -->
+    <div class="story book-story">
+      <div class="steps">
+        <div class="step" data-screen="0">
+          <p class="time"><b>A capa</b></p>
+          <h3 class="serif">O seu título, o seu nome.</h3>
+          <p>Uma capa com as cores da manhã ou do entardecer, com o título que você der ao seu ano. Se quiser, ponha uma dedicatória.</p>
+          <img class="inline" src="../images/v11/pt/book-cover.webp" alt="O livro de 2026 fechado, com capa de entardecer" width="3000" height="2000" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="1">
+          <p class="time"><b>As primeiras páginas</b></p>
+          <h3 class="serif">Todos os dias em que você escreveu, num relance.</h3>
+          <p>O livro abre com o sumário e um calendário do ano inteiro: um quadradinho para cada dia em que você escreveu.</p>
+          <img class="inline" src="../images/v11/pt/book-days.webp" alt="O sumário e o calendário de todos os dias escritos" width="3000" height="2000" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="2">
+          <p class="time"><b>Por dentro</b></p>
+          <h3 class="serif">Um capítulo para cada mês.</h3>
+          <p>Cada um abre com uma frase sua e com o jeito como o mês foi, depois vêm todos os dias em que você escreveu e todas as noites que você fechou.</p>
+          <img class="inline" src="../images/v11/pt/book-chapter.webp" alt="A abertura do capítulo de outubro" width="3000" height="2000" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="3">
+          <p class="time"><b>As suas fotos</b></p>
+          <h3 class="serif">As fotos, no lugar delas.</h3>
+          <p>As fotos ficam ao lado das palavras a que pertencem, com o dia e a cidade embaixo. Feito no seu aparelho, nunca enviado para fora.</p>
+          <img class="inline" src="../images/v11/pt/book-photos.webp" alt="Uma página dupla com a história de uma caminhada à esquerda e três fotos de outono à direita" width="3000" height="2000" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="stack">
+          <img class="on" src="../images/v11/pt/book-cover.webp" alt="" width="3000" height="2000" loading="lazy" decoding="async">
+          <img src="../images/v11/pt/book-days.webp" alt="" width="3000" height="2000" loading="lazy" decoding="async">
+          <img src="../images/v11/pt/book-chapter.webp" alt="" width="3000" height="2000" loading="lazy" decoding="async">
+          <img src="../images/v11/pt/book-photos.webp" alt="" width="3000" height="2000" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="privacy" class="private">
+    <div class="eyebrow">Privado desde o começo</div>
+    <h2 class="serif">O que você pensa não é da conta de ninguém.</h2>
+    <p class="lead">O Velunda não tem conta nem servidores próprios. Não coleta nada, e tudo o que você escreve tem criptografia de ponta a ponta.</p>
+    <div class="private-grid">
+      <img class="phone" src="../images/v11/pt/phone-lock.webp" alt="O Velunda bloqueado, abrindo com Face ID" width="1470" height="3000" loading="lazy" decoding="async">
+      <div class="cards">
+        <div><h3>Bloqueado com Face ID</h3><p>Ou com Touch ID, ou com o seu código. Widgets e lembretes nunca mostram o que você escreveu.</p></div>
+        <div><h3>Criptografado em todos os aparelhos</h3><p>O diário sincroniza pelo seu próprio iCloud, então o iPhone e o iPad andam juntos. Cada palavra, foto e gravação é criptografada.</p></div>
+        <div><h3>A sua voz fica com você</h3><p>As gravações são transcritas no seu aparelho. O áudio nunca é enviado a ninguém.</p></div>
+        <div><h3>Sempre seu</h3><p>Exporte um backup completo, Markdown ou um PDF quando quiser, com fotos e gravações.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="center">
+      <div class="eyebrow">Preço</div>
+      <h2 class="serif">Experimente tudo de graça. Depois, pague uma vez.</h2>
+    </div>
+    <div class="price">
+      <div>
+        <div class="eyebrow">A sua primeira semana</div>
+        <p class="big serif" style="color:var(--text)">Grátis, com tudo.</p>
+        <p>Sete dias com todos os recursos, desde a primeira página. Sem cadastro.</p>
+      </div>
+      <div>
+        <div class="eyebrow">Depois disso</div>
+        <p class="big serif" style="color:var(--text)">Seu para sempre.</p>
+        <p>Uma compra, sem assinatura. Com o Compartilhamento Familiar, a sua família também recebe. E seja qual for a sua escolha, cada página que você escreveu continua sua para ler, buscar e exportar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="center">
+      <div class="eyebrow">Perguntas</div>
+      <h2 class="serif">Bom saber.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Alguém mais consegue ler o meu diário?</summary>
+        <p>Não. O Velunda não tem conta nem servidor próprio. O seu diário fica nos seus aparelhos e na sua conta particular do iCloud, onde tudo o que você escreve tem criptografia de ponta a ponta.</p>
+      </details>
+      <details>
+        <summary>O que acontece depois da semana grátis?</summary>
+        <p>Para escrever e editar, é preciso fazer a compra única. Tudo o que você já escreveu continua disponível para ler, buscar e exportar, comprando ou não.</p>
+      </details>
+      <details>
+        <summary>Sincroniza entre o iPhone e o iPad?</summary>
+        <p>Sim, pelo iCloud, quando os dois aparelhos estão com a mesma Conta Apple.</p>
+      </details>
+      <details>
+        <summary>E se eu trocar de celular, perder ou ele quebrar?</summary>
+        <p><b>Se você usa o iCloud,</b> nada se perde. Entre no novo iPhone com a mesma Conta Apple, abra o Velunda e seu diário está de volta.</p>
+        <p><b>Se não usa,</b> seu diário fica só naquele celular. Ele vai junto no backup do iPhone, e você também pode exportar uma cópia pelo Velunda quando quiser.</p>
+        <p><b>Sua compra</b> vai junto. Normalmente o Velunda se desbloqueia sozinho no celular novo; se isso não acontecer, vá em Ajustes &gt; Restaurar compra.</p>
+      </details>
+      <details>
+        <summary>As minhas fotos e gravações vão para algum lugar?</summary>
+        <p>Só para o seu próprio iCloud, criptografadas, se você usar. As gravações são transcritas no aparelho, e o áudio não sai dele de nenhum outro jeito. Para dar nome à cidade onde uma foto foi tirada, o Velunda consulta o Mapas da Apple sobre a localização e guarda só a cidade; dá para desligar isso em Ajustes.</p>
+      </details>
+      <details>
+        <summary>Posso levar o meu diário comigo?</summary>
+        <p>Pode. Exporte um backup para importar de novo, arquivos Markdown com as suas fotos e gravações, um PDF, ou os três num só arquivo compactado.</p>
+      </details>
+      <details>
+        <summary>Em quais idiomas ele está?</summary>
+        <p>Português do Brasil, inglês, italiano, espanhol, francês e alemão.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="dusk">
+      <div class="stars" aria-hidden="true">
+        <i style="left:12%;top:10%"></i><i class="s" style="left:22%;top:24%"></i><i class="s" style="left:34%;top:8%"></i>
+        <i class="s" style="left:46%;top:18%"></i><i style="left:63%;top:9%"></i><i class="s" style="left:72%;top:26%"></i>
+        <i style="left:84%;top:13%"></i><i class="s" style="left:91%;top:30%"></i><i class="s" style="left:6%;top:34%"></i>
+      </div>
+      <img class="icon" src="../images/icon.png" alt="" width="88" height="88">
+      <h2 class="serif">A sua história merece ser guardada.</h2>
+      <p>Comece com uma linha. A primeira semana é por nossa conta.</p>
+      <a class="badge" href="https://apps.apple.com/app/id6822210222"><img src="../images/app-store-badge-pt.svg" alt="Baixar na App Store" width="162" height="54"></a>
+    </div>
+    <footer>
+      <span>© 2026 Marian Tunza</span>
+      <nav><a href="support/">Suporte</a><a href="privacy/">Política de privacidade</a><a href="mailto:contact@getvelunda.com">Contato</a></nav>
+      <p class="legal">Apple, o logotipo da Apple, iPhone, iPad e Apple Pencil são marcas comerciais da Apple Inc., registradas nos EUA e em outros países. App Store é uma marca de serviço da Apple Inc., registrada nos EUA e em outros países.</p>
+    
+    
+    
+    
+    <nav class="langs" aria-label="Idioma"><a href="../" hreflang="en" lang="en">English</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="./" hreflang="pt-BR" lang="pt-BR" aria-current="page">Português</a></nav>
+    </footer>
+  </div>
+</section>
+
+<script>
+  // In each story, shows the picture of the step that sits in the middle of the window.
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    document.documentElement.classList.remove('no-js');
+    document.querySelectorAll('.story').forEach(function (story) {
+      var steps = story.querySelectorAll('.step'), pics = story.querySelectorAll('.stack img');
+      function show(i) {
+        steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+        pics.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+      }
+      show(0);
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) show(+e.target.dataset.screen); });
+      }, { rootMargin: '-50% 0px -50% 0px' });
+      steps.forEach(function (s) { seen.observe(s); });
+    });
+  })();
+</script>
+</body>
+</html>
