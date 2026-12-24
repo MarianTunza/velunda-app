@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6822210222">
 <title>Velunda: Private Journal for iPhone and iPad</title>
-<meta name="description" content="A private journal for iPhone and iPad: words, photos and your voice, memories that come back, and your year as a real book. No account, no ads, no AI. Seven days free, then pay once.">
+<meta name="description" content="A private journal for iPhone and iPad: words, photos and your voice, memories that come back, and your year as a real book. No account, no ads, no AI. A free week on the monthly plan, or pay yearly or once.">
 <meta name="theme-color" content="#1A1517">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Velunda: Private Journal">
@@ -132,6 +132,18 @@
   /* The book. */
   .center { text-align: center; max-width: 720px; margin: 0 auto; }
   .center p { font-size: 19px; }
+  /* Before the price: one line from the story to the choice. */
+  #price { padding-top: 100px; }
+  .why { margin: 0 auto 100px; }
+  .why .eyebrow { margin-bottom: 20px; }
+  .center p.bridge { font-size: 22px; line-height: 1.45; font-style: italic; color: rgba(242,238,232,.88); max-width: 820px; margin: 0 auto; text-wrap: balance; }
+  .bridge .whole { white-space: nowrap; }
+  @media (max-width: 860px) {
+    #price { padding-top: 72px; }
+    .why { margin-bottom: 72px; }
+    .center p.bridge { font-size: 21px; line-height: 1.45; }
+    .bridge .whole { white-space: normal; }
+  }
   /* The book on iPad, in the app's own preview: the iPad is wide, so it takes more room. */
   .book-story { grid-template-columns: 3fr 9fr; gap: 40px; }
   .book-story .stack { top: calc(50vh - 320px); max-width: none; aspect-ratio: 1600 / 1227; }
@@ -149,11 +161,12 @@
   .cards h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
   .cards p { font-size: 16px; }
 
-  /* Price: two plain columns, no small print. */
-  .price { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 48px; }
+  /* Price: three plain columns, one line under them. */
+  .price { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
   .price > div { border: 1px solid var(--line); border-radius: 24px; padding: 30px 28px; background: var(--card); }
-  .price .big { font-size: 34px; line-height: 1.1; margin: 10px 0 12px; }
+  .price .big { font-size: 28px; line-height: 1.1; margin: 10px 0 12px; }
   .price p { font-size: 16px; }
+  .price-after { text-align: center; max-width: 640px; margin: 28px auto 0; font-size: 16px; }
 
   /* Questions. */
   .faq { max-width: 760px; margin: 44px auto 0; }
@@ -167,7 +180,8 @@
 
   /* Closing: the warm horizon under the last call. */
   /* Closing: the last call in a panel of the book cover's dusk sky, a horizon at its foot. */
-  .closing { margin-top: 160px; }
+  /* The closing card is a section too: its padding alone keeps the usual pause. */
+  .closing { margin-top: 0; }
   .dusk {
     position: relative; overflow: hidden; isolation: isolate;
     border-radius: 36px; padding: 104px 24px 112px; text-align: center;
@@ -209,7 +223,7 @@
     .step { min-height: 0; opacity: 1; padding-top: 80px; }
     .step h3 { font-size: 32px; }
     .step .inline { display: block; width: 100%; max-width: 260px; margin: 36px auto 0; }
-    .closing { margin-top: 100px; }
+    .closing { margin-top: 0; }
     .dusk { border-radius: 28px; padding: 76px 20px 84px; }
     footer { justify-content: center; text-align: center; }
   }
@@ -220,6 +234,8 @@
   .book-story .stack { aspect-ratio: 3000 / 2000; }
   /* The iPad story: a frame of 3000 by 2300. */
   .ipad-frame .stack { aspect-ratio: 3000 / 2300; }
+  /* The iPhone Duo story: Apple’s open Duo, 3093 by 2247. */
+  .duo-frame .stack { aspect-ratio: 3093 / 2247; }
   @media (max-width: 860px) {
     .private-grid { grid-template-columns: 1fr; gap: 40px; }
     .private-grid .phone { max-width: 240px; }
@@ -254,7 +270,7 @@
         <h1 class="serif">The journal<br>that’s only yours.</h1>
         <p class="lead serif">Words, photos and your own voice, kept for years and read by no one but you. On iPhone and iPad.</p>
         <a class="badge" href="https://apps.apple.com/app/id6822210222"><img src="images/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
-        <p class="note">Seven days free, then pay once. No subscription.</p>
+        <p class="note">Free for a week on the monthly plan. Or pay yearly, or once.</p>
       </div>
       <img class="phone" src="images/v11/phone-today.webp" alt="Velunda’s Today: the day’s question and a page from six years ago" width="1470" height="3000" fetchpriority="high">
     </div>
@@ -263,7 +279,7 @@
 
 <main class="wrap" id="main">
   <div class="nots" aria-label="What Velunda does not have">
-    <span>No account</span><span>No ads</span><span>No tracking</span><span>No AI</span><span>No subscription</span><span>No streaks</span>
+    <span>No account</span><span>No ads</span><span>No tracking</span><span>No AI</span><span>No streaks</span>
   </div>
 
   <section id="day">
@@ -294,26 +310,12 @@
           <p>Four short questions before bed, and you can skip any of them, or turn them off in Settings. Write a word or a page: either way, the day is kept.</p>
           <img class="inline" src="images/v11/phone-close.webp" alt="Close the day: what stood out about today?" width="1470" height="3000" loading="lazy" decoding="async">
         </div>
-        <div class="step" data-screen="3">
-          <p class="time"><b>Years later</b>On the same day</p>
-          <h3 class="serif">The past comes back on its own.</h3>
-          <p>Write down a memory with the day it really happened: your first flat, a summer long ago. Each year on that date, Velunda brings it back.</p>
-          <img class="inline" src="images/v11/phone-memory.webp" alt="A memory from November 13, 2020: the day we got the keys" width="1470" height="3000" loading="lazy" decoding="async">
-        </div>
-        <div class="step" data-screen="4">
-          <p class="time"><b>Look Back</b>Every trip, every town</p>
-          <h3 class="serif">Every trip, on one map.</h3>
-          <p>Places gathers your pages town by town. Tap a pin and you’re back on that beach, that street, that lake.</p>
-          <img class="inline" src="images/v11/phone-places.webp" alt="Places: pages on a map, in Windermere and Lisbon" width="1470" height="3000" loading="lazy" decoding="async">
-        </div>
       </div>
       <div class="screen" aria-hidden="true">
         <div class="stack">
           <img class="on" src="images/v11/phone-widgets.webp" alt="" width="1470" height="3000" decoding="async">
           <img src="images/v11/phone-page.webp" alt="" width="1470" height="3000" decoding="async">
           <img src="images/v11/phone-close.webp" alt="" width="1470" height="3000" decoding="async">
-          <img src="images/v11/phone-memory.webp" alt="" width="1470" height="3000" decoding="async">
-          <img src="images/v11/phone-places.webp" alt="" width="1470" height="3000" decoding="async">
         </div>
       </div>
     </div>
@@ -335,16 +337,23 @@
           <img class="inline" src="images/v11/phone-journal.webp" alt="The October chapter over a photo of the woods, with the days of the month below" width="1470" height="3000" loading="lazy" decoding="async">
         </div>
         <div class="step" data-screen="1">
-          <p class="time"><b>Any month</b>One tap</p>
-          <h3 class="serif">Any month, in a tap.</h3>
-          <p>Tap the month at the top and every month of your journal is there, each with its number of pages. Choose one and you’re there.</p>
-          <img class="inline" src="images/v11/phone-months.webp" alt="Go to Month: every month of the journal with its number of pages" width="1470" height="3000" loading="lazy" decoding="async">
+          <p class="time"><b>Filters</b>A few taps</p>
+          <h3 class="serif">Find the page you’re thinking of.</h3>
+          <p>Every page with photos, a recording or a drawing, every day that felt great, everything written in one town: a few taps narrow years of pages down to the one you want.</p>
+          <img class="inline" src="images/v11/phone-filters.webp" alt="The journal’s filters: pages with photos, a recording or a drawing, how the day felt, and places" width="1470" height="3000" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="2">
+          <p class="time"><b>Search</b>Words and voice</p>
+          <h3 class="serif">One word, years of pages.</h3>
+          <p>Type a name or a word and Velunda finds it everywhere: in what you wrote, in what you said in a recording, in the towns your photos come from. Narrow it to a few months if you like.</p>
+          <img class="inline" src="images/v11/phone-search.webp" alt="Search for Luca: pages, reflections and a recording that mention him" width="1470" height="3000" loading="lazy" decoding="async">
         </div>
       </div>
       <div class="screen" aria-hidden="true">
         <div class="stack">
           <img class="on" src="images/v11/phone-journal.webp" alt="" width="1470" height="3000" loading="lazy" decoding="async">
-          <img src="images/v11/phone-months.webp" alt="" width="1470" height="3000" loading="lazy" decoding="async">
+          <img src="images/v11/phone-filters.webp" alt="" width="1470" height="3000" loading="lazy" decoding="async">
+          <img src="images/v11/phone-search.webp" alt="" width="1470" height="3000" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -365,18 +374,24 @@
           <img class="inline" src="images/v11/ipad-journal.webp" alt="The journal on iPad: the days of October on the left, and the month beside them with its photos and kept pages" width="3000" height="2300" loading="lazy" decoding="async">
         </div>
         <div class="step" data-screen="1">
-          <p class="time"><b>A page</b></p>
-          <h3 class="serif">Step into a day. Keep the month close.</h3>
-          <p>Open any page and the month waits beside it, so one day leads you gently to the next.</p>
-          <img class="inline" src="images/v11/ipad-page.webp" alt="The woods in October open on iPad, with the days of October still on the left" width="3000" height="2300" loading="lazy" decoding="async">
-        </div>
-        <div class="step" data-screen="2">
           <p class="time"><b>Writing</b></p>
           <h3 class="serif">Room for everything you want to say.</h3>
           <p>Hide the list and the page is yours, edge to edge. Just you, the quiet and what you’re writing.</p>
           <img class="inline" src="images/v11/ipad-write.webp" alt="The long way round the lake, a long page open across the whole iPad screen" width="3000" height="2300" loading="lazy" decoding="async">
         </div>
+        <div class="step" data-screen="2">
+          <p class="time"><b>Questions</b></p>
+          <h3 class="serif">Ask yourself your own questions.</h3>
+          <p>A question for each day, in themes from gratitude to growth. Keep the ones that stay with you, or write your own and let Today ask them.</p>
+          <img class="inline" src="images/v11/ipad-questions.webp" alt="Questions on iPad: today’s question, eight themes and two questions kept" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
         <div class="step" data-screen="3">
+          <p class="time"><b>Appearance</b></p>
+          <h3 class="serif">Make the page yours.</h3>
+          <p>Five looks, six colours and four typefaces, in light or dark. Your widgets wear the colour you choose.</p>
+          <img class="inline" src="images/v11/ipad-appearance.webp" alt="Appearance on iPad: a page in the Garden look, in dark, beside the five looks to choose from" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="4">
           <p class="time"><b>Drawing</b></p>
           <h3 class="serif">A pencil for days without words.</h3>
           <p>On days when words won’t come, pick up Apple Pencil. The drawing stays with the page and ends up in your book.</p>
@@ -386,9 +401,47 @@
       <div class="screen" aria-hidden="true">
         <div class="stack">
           <img class="on" src="images/v11/ipad-journal.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
-          <img src="images/v11/ipad-page.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
           <img src="images/v11/ipad-write.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
+          <img src="images/v11/ipad-questions.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
+          <img src="images/v11/ipad-appearance.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
           <img src="images/v11/ipad-drawing.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="duo">
+    <div class="center">
+      <div class="eyebrow">iPhone Duo</div>
+      <h2 class="serif">A journal you can open.</h2>
+    </div>
+    <!-- The Duo stays put while the words go by. -->
+    <div class="story book-story duo-frame">
+      <div class="steps">
+        <div class="step" data-screen="0">
+          <p class="time"><b>Today</b></p>
+          <h3 class="serif">Two pages for one day.</h3>
+          <p>Open iPhone Duo and Today spreads across both screens: the day and its question on one page, what you wrote and what came back on the other.</p>
+          <img class="inline" src="images/v11/duo-today.webp" alt="Today on an open iPhone Duo: December 15 and its question on the left, a memory from six years ago on the right" width="3093" height="2247" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="1">
+          <p class="time"><b>The month</b></p>
+          <h3 class="serif">A month across both pages.</h3>
+          <p>Your days run down one page while the month opens on the other, with its photos and the pages you kept.</p>
+          <img class="inline" src="images/v11/duo-journal.webp" alt="The journal on an open iPhone Duo: the days of October on the left, the month with its photos on the right" width="3093" height="2247" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="2">
+          <p class="time"><b>A page</b></p>
+          <h3 class="serif">A page, and the month beside it.</h3>
+          <p>Open a page on one side and the month stays on the other, so one day leads you to the next.</p>
+          <img class="inline" src="images/v11/duo-page.webp" alt="The woods in October open on an iPhone Duo, with its voice recording and photos, beside the highlights of October" width="3093" height="2247" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="stack">
+          <img class="on" src="images/v11/duo-today.webp" alt="" width="3093" height="2247" loading="lazy" decoding="async">
+          <img src="images/v11/duo-journal.webp" alt="" width="3093" height="2247" loading="lazy" decoding="async">
+          <img src="images/v11/duo-page.webp" alt="" width="3093" height="2247" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -439,6 +492,45 @@
     </div>
   </section>
 
+  <section id="years">
+    <div class="intro">
+      <div class="eyebrow">Years later</div>
+      <h2 class="serif">What you keep comes back to you.</h2>
+      <p>A journal is written for the day you open it again. Velunda brings your pages back on their own day, keeps the ones that belong together, and puts every trip on a map.</p>
+    </div>
+
+    <!-- The iPad stays put while the words go by. -->
+    <div class="story book-story ipad-frame">
+      <div class="steps">
+        <div class="step" data-screen="0">
+          <p class="time"><b>On This Day</b></p>
+          <h3 class="serif">The past comes back on its own.</h3>
+          <p>Write down a memory with the day it really happened: your first flat, a summer long ago. Each year on that date, Velunda brings it back, and every year you wrote on that day opens one beside the other.</p>
+          <img class="inline" src="images/v11/ipad-memories.webp" alt="On This Day on iPad: October 26 in 2024, 2022, 2021 and 2020, with the page The old beech and its autumn photos" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="1">
+          <p class="time"><b>Collections</b></p>
+          <h3 class="serif">The pages that belong together.</h3>
+          <p>Gather pages for a person, a place or a season, whatever the month they were written in. A photo of your choice on the cover, and the pages laid out beneath it.</p>
+          <img class="inline" src="images/v11/ipad-collection.webp" alt="The collection Ana and Luca on iPad: an autumn lake on the cover and six pages from August to October below it" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+        <div class="step" data-screen="2">
+          <p class="time"><b>Places</b></p>
+          <h3 class="serif">Every trip, on one map.</h3>
+          <p>Places gathers your pages town by town. Tap a photo and you’re back on that beach, that street, that lake.</p>
+          <img class="inline" src="images/v11/ipad-places.webp" alt="Places on iPad: a map of Europe with photos in Windermere, Kendal, Girona, Graz and Lisbon, and a card for each town" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="stack">
+          <img class="on" src="images/v11/ipad-memories.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
+          <img src="images/v11/ipad-collection.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
+          <img src="images/v11/ipad-places.webp" alt="" width="3000" height="2300" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
 
   <section id="privacy" class="private">
     <div class="eyebrow">Private by design</div>
@@ -457,21 +549,32 @@
 
   <section id="price">
     <div class="center">
+      <div class="why">
+        <div class="eyebrow">Why today</div>
+        <p class="bridge serif">The pages you write this week <span class="whole">are the ones you’ll be glad to find in ten years.</span></p>
+      </div>
       <div class="eyebrow">Price</div>
-      <h2 class="serif">Try everything free. Then pay once.</h2>
+      <h2 class="serif">Try everything free. Then choose how to pay.</h2>
+      <p>Every option unlocks the same journal. Only the way you pay is different.</p>
     </div>
     <div class="price">
       <div>
-        <div class="eyebrow">Your first week</div>
-        <p class="big serif" style="color:var(--text)">Free, with everything.</p>
-        <p>Seven days with every feature, from the first page. Nothing to sign up for.</p>
+        <div class="eyebrow">Monthly</div>
+        <p class="big serif" style="color:var(--text)">First week free</p>
+        <p>After the free week, you pay each month until you cancel. Cancel in Settings at least a day before the week ends and you won’t be charged.</p>
       </div>
       <div>
-        <div class="eyebrow">After that</div>
-        <p class="big serif" style="color:var(--text)">Yours for good.</p>
-        <p>One purchase, no subscription. With Family Sharing, your family gets it too. And whatever you decide, every page you wrote stays yours to read, search and export.</p>
+        <div class="eyebrow">Yearly</div>
+        <p class="big serif" style="color:var(--text)">Pay once a year</p>
+        <p>Costs less over a year than paying monthly. Renews each year until you cancel. Cancel anytime in Settings.</p>
+      </div>
+      <div>
+        <div class="eyebrow">Pay once</div>
+        <p class="big serif" style="color:var(--text)">Yours for good</p>
+        <p>One payment. Nothing renews, nothing to cancel. With Family Sharing, up to five others in your family group get Velunda too, at no extra cost. Each person keeps their own journal: no one can read anyone else’s pages.</p>
       </div>
     </div>
+    <p class="price-after">Whatever you choose, everything you wrote stays yours: you can always read, search and export it, with or without a plan. The App Store shows the price in your country.</p>
   </section>
 
   <section>
@@ -486,7 +589,7 @@
       </details>
       <details>
         <summary>What happens after the free week?</summary>
-        <p>Writing and editing need the one-time purchase. Everything you’ve already written stays readable, searchable and exportable, whether you buy it or not.</p>
+        <p>If you started the monthly plan, it continues unless you cancel in Settings at least a day before the week ends. You can switch to yearly or pay once instead. Without a plan you can’t write new pages, but everything you’ve already written stays readable, searchable and exportable.</p>
       </details>
       <details>
         <summary>Does it sync between iPhone and iPad?</summary>
