@@ -150,6 +150,28 @@
   .book-story .step .inline { max-width: 100%; }
 
 
+  /* The year's book, which opens, runs through its pages and stays at one day (book.js). */
+  .book-stage { position: relative; width: min(1180px, 100%); aspect-ratio: 16 / 9.4; margin: 56px auto 0; }
+  .book-stage::before { content: ""; position: absolute; left: 10%; right: 10%; top: 34%; bottom: 2%; background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,.32) 55%, transparent); transform: scaleX(.55); transition: transform 1.6s ease; }
+  .book-stage.open::before { transform: none; }
+  .book-stage canvas { position: absolute; left: 0; top: -24%; width: 100%; height: 124%; display: block; pointer-events: none; }
+  .book-stage img { display: none; width: 100%; height: 100%; object-fit: contain; }
+  .book-stage.plain canvas, .book-stage.plain::before { display: none; }
+  .book-stage.plain img { display: block; }
+  .book-day { text-align: center; min-height: 112px; opacity: 0; transform: translateY(8px); transition: opacity .9s ease, transform .9s ease; }
+  .book-day.on { opacity: 1; transform: none; }
+  .book-day:not(.on) button { visibility: hidden; }
+  .book-day b { display: block; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .book-day p { font-size: 22px; line-height: 1.45; font-style: italic; color: rgba(242,238,232,.88); margin: 6px 0 12px; text-wrap: balance; }
+  .book-day button { border: 1px solid var(--line); background: none; color: var(--secondary); font: inherit; font-size: 15px; line-height: 1; border-radius: 999px; padding: 12px 18px; cursor: pointer; }
+  .book-day button:hover { color: var(--text); }
+  .book-day button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 860px) {
+    .book-stage { aspect-ratio: 1 / .86; margin-top: 34px; }
+    .book-day p { font-size: 21px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .book-day { transition: none; } }
+
   /* Privacy. */
   .private { text-align: center; }
   .private .lead { font-size: 19px; max-width: 640px; margin: 0 auto; }
@@ -451,42 +473,53 @@
     <div class="center">
       <div class="eyebrow">At the end of the year</div>
       <h2 class="serif">Your year, as a real book.</h2>
-      <p>Velunda sets everything you wrote, photographed and drew into a book you can print, bind and keep on a shelf. Scroll to leaf through one.</p>
+      <p>Velunda turns everything you wrote, photographed and drew into a book you can print, bind and keep on a shelf.</p>
     </div>
-    <!-- The book stays put while the words go by; its page turns. -->
+    <!-- A real book made by the app: it opens, its pages run by, and it stays at one day. -->
+    <div class="book-stage" role="img" aria-label="The book of 2026 opens, its pages run by, and it stays open at November 24: a walk round a lake, with three autumn photos." data-pages="images/v12/book/" data-leaves="2,4,12,20,30,38,46,48" data-ratio="1.2933">
+      <canvas></canvas>
+      <noscript><style>.book-stage canvas, .book-stage::before, .book-day { display: none; } .book-stage img { display: block; }</style></noscript>
+      <img src="images/v12/book-open.webp" alt="" width="2400" height="1600" loading="lazy" decoding="async">
+    </div>
+    <div class="book-day">
+      <b>November 24</b>
+      <p class="serif">The long way round the lake.</p>
+      <button type="button">Leaf through again</button>
+    </div>
+    <!-- The pictures stay put while the words go by. -->
     <div class="story book-story">
       <div class="steps">
         <div class="step" data-screen="0">
           <p class="time"><b>The cover</b></p>
-          <h3 class="serif">Your title, your name.</h3>
-          <p>A cover in the colours of morning or dusk, with the title you give your year. Add a dedication if you like.</p>
-          <img class="inline" src="images/v11/book-cover.webp" alt="The closed book of 2026, with a dusk cover" width="3000" height="2000" loading="lazy" decoding="async">
+          <h3 class="serif">One of your photos, or the evening sky.</h3>
+          <p>Or a morning sky, or plain cloth. Then a title, your name and, if you like, a dedication.</p>
+          <img class="inline" src="images/v12/book-covers.webp" alt="Four covers for the same year: a photo of a forest, dusk, morning and green cloth" width="2400" height="1600" loading="lazy" decoding="async">
         </div>
         <div class="step" data-screen="1">
-          <p class="time"><b>The first pages</b></p>
-          <h3 class="serif">Every day you wrote, at a glance.</h3>
-          <p>The book opens with its contents and a calendar of the whole year: one square for every day you wrote.</p>
-          <img class="inline" src="images/v11/book-days.webp" alt="The contents and the calendar of every day written" width="3000" height="2000" loading="lazy" decoding="async">
+          <p class="time"><b>The look</b></p>
+          <h3 class="serif">The same day, three ways.</h3>
+          <p>Classic, Novel or Modern. Then the colour, the typeface and the size of the words. You see your own pages change as you choose.</p>
+          <img class="inline" src="images/v12/book-looks.webp" alt="The same day in the book’s three looks: Classic, Novel and Modern" width="2400" height="1600" loading="lazy" decoding="async">
         </div>
         <div class="step" data-screen="2">
           <p class="time"><b>Inside</b></p>
           <h3 class="serif">A chapter for every month.</h3>
-          <p>Each opens with a line of your own and how the month felt, then every day you wrote and every evening you closed.</p>
-          <img class="inline" src="images/v11/book-chapter.webp" alt="The opening of the October chapter" width="3000" height="2000" loading="lazy" decoding="async">
+          <p>Each opens with a line of your own and how the month felt. Then come your days, long or just a line, with their photos and drawings.</p>
+          <img class="inline" src="images/v12/book-month.webp" alt="Two pages of October: the books loved, a day closed with its questions, and a walk in the woods with three photos and a recording" width="2400" height="1600" loading="lazy" decoding="async">
         </div>
         <div class="step" data-screen="3">
-          <p class="time"><b>Your photos</b></p>
-          <h3 class="serif">The pictures, where they belong.</h3>
-          <p>Photos sit beside the words they go with, with the day and the town beneath. Made on your device, never uploaded.</p>
-          <img class="inline" src="images/v11/book-photos.webp" alt="A spread with the story of a walk on the left and three autumn photos on the right" width="3000" height="2000" loading="lazy" decoding="async">
+          <p class="time"><b>Your Books</b></p>
+          <h3 class="serif">A shelf for your years.</h3>
+          <p>Each year’s book stays in the app, open where you left it. Make one for any year you’ve written in. It’s made on your device, never uploaded.</p>
+          <img class="inline" src="images/v12/book-shelf.webp" alt="Two books on a shelf, for 2026 and 2025" width="1500" height="1000" loading="lazy" decoding="async">
         </div>
       </div>
       <div class="screen" aria-hidden="true">
         <div class="stack">
-          <img class="on" src="images/v11/book-cover.webp" alt="" width="3000" height="2000" loading="lazy" decoding="async">
-          <img src="images/v11/book-days.webp" alt="" width="3000" height="2000" loading="lazy" decoding="async">
-          <img src="images/v11/book-chapter.webp" alt="" width="3000" height="2000" loading="lazy" decoding="async">
-          <img src="images/v11/book-photos.webp" alt="" width="3000" height="2000" loading="lazy" decoding="async">
+          <img class="on" src="images/v12/book-covers.webp" alt="" width="2400" height="1600" loading="lazy" decoding="async">
+          <img src="images/v12/book-looks.webp" alt="" width="2400" height="1600" loading="lazy" decoding="async">
+          <img src="images/v12/book-month.webp" alt="" width="2400" height="1600" loading="lazy" decoding="async">
+          <img src="images/v12/book-shelf.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -541,7 +574,7 @@
       <div class="cards">
         <div><h3>Locked with Face ID</h3><p>Or Touch ID, or your passcode. Widgets and reminders never show what you’ve written.</p></div>
         <div><h3>Encrypted, on every device</h3><p>Your journal syncs through your own iCloud, so iPhone and iPad stay in step. Every word, photo and recording is encrypted.</p></div>
-        <div><h3>Your voice stays with you</h3><p>Recordings are written out on your device. The audio is never sent to anyone.</p></div>
+        <div><h3>Your voice stays with you</h3><p>Recordings are turned into text on your device. The audio is never sent to anyone.</p></div>
         <div><h3>Always yours to keep</h3><p>Export a full backup, Markdown or a PDF whenever you like, photos and recordings included.</p></div>
       </div>
     </div>
@@ -603,7 +636,7 @@
       </details>
       <details>
         <summary>Are my photos and recordings uploaded anywhere?</summary>
-        <p>Only to your own iCloud, encrypted, if you use it. Recordings are written out on your device, and the audio never leaves it otherwise. To name the town a photo was taken in, Velunda asks Apple Maps about its location and keeps only the town; you can turn that off in Settings.</p>
+        <p>Only to your own iCloud, encrypted, if you use it. Recordings are turned into text on your device, and the audio never leaves it otherwise. To name the town a photo was taken in, Velunda asks Apple Maps about its location and keeps only the town; you can turn that off in Settings.</p>
       </details>
       <details>
         <summary>Can I take my journal with me?</summary>
@@ -662,5 +695,6 @@
     });
   })();
 </script>
+<script src="book.js" defer></script>
 </body>
 </html>

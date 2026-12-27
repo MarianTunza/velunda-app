@@ -150,6 +150,28 @@
   .book-story .step .inline { max-width: 100%; }
 
 
+  /* The year's book, which opens, runs through its pages and stays at one day (book.js). */
+  .book-stage { position: relative; width: min(1180px, 100%); aspect-ratio: 16 / 9.4; margin: 56px auto 0; }
+  .book-stage::before { content: ""; position: absolute; left: 10%; right: 10%; top: 34%; bottom: 2%; background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,.32) 55%, transparent); transform: scaleX(.55); transition: transform 1.6s ease; }
+  .book-stage.open::before { transform: none; }
+  .book-stage canvas { position: absolute; left: 0; top: -24%; width: 100%; height: 124%; display: block; pointer-events: none; }
+  .book-stage img { display: none; width: 100%; height: 100%; object-fit: contain; }
+  .book-stage.plain canvas, .book-stage.plain::before { display: none; }
+  .book-stage.plain img { display: block; }
+  .book-day { text-align: center; min-height: 112px; opacity: 0; transform: translateY(8px); transition: opacity .9s ease, transform .9s ease; }
+  .book-day.on { opacity: 1; transform: none; }
+  .book-day:not(.on) button { visibility: hidden; }
+  .book-day b { display: block; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .book-day p { font-size: 22px; line-height: 1.45; font-style: italic; color: rgba(242,238,232,.88); margin: 6px 0 12px; text-wrap: balance; }
+  .book-day button { border: 1px solid var(--line); background: none; color: var(--secondary); font: inherit; font-size: 15px; line-height: 1; border-radius: 999px; padding: 12px 18px; cursor: pointer; }
+  .book-day button:hover { color: var(--text); }
+  .book-day button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 860px) {
+    .book-stage { aspect-ratio: 1 / .86; margin-top: 34px; }
+    .book-day p { font-size: 21px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .book-day { transition: none; } }
+
   /* Privacy. */
   .private { text-align: center; }
   .private .lead { font-size: 19px; max-width: 640px; margin: 0 auto; }
@@ -452,42 +474,53 @@
     <div class="center">
       <div class="eyebrow">Am Ende des Jahres</div>
       <h2 class="serif">Dein Jahr als echtes Buch.</h2>
-      <p>Velunda setzt alles, was du geschrieben, fotografiert und gezeichnet hast, zu einem Buch zusammen, das du drucken, binden und ins Regal stellen kannst. Scroll weiter und blättere es durch.</p>
+      <p>Velunda setzt alles, was du geschrieben, fotografiert und gezeichnet hast, zu einem Buch zusammen, das du drucken, binden und ins Regal stellen kannst.</p>
     </div>
-    <!-- The book stays put while the words go by; its page turns. -->
+    <!-- A real book made by the app: it opens, its pages run by, and it stays at one day. -->
+    <div class="book-stage" role="img" aria-label="Das Buch von 2026 öffnet sich, die Seiten laufen vorbei, und es bleibt beim 24. November offen: ein Spaziergang um einen See, mit drei Herbstfotos." data-pages="../images/v12/de/book/" data-leaves="2,4,12,20,28,36,44,46" data-ratio="1.4142">
+      <canvas></canvas>
+      <noscript><style>.book-stage canvas, .book-stage::before, .book-day { display: none; } .book-stage img { display: block; }</style></noscript>
+      <img src="../images/v12/de/book-open.webp" alt="" width="2400" height="1600" loading="lazy" decoding="async">
+    </div>
+    <div class="book-day">
+      <b>24. November</b>
+      <p class="serif">Der lange Weg um den See.</p>
+      <button type="button">Noch einmal durchblättern</button>
+    </div>
+    <!-- The pictures stay put while the words go by. -->
     <div class="story book-story">
       <div class="steps">
         <div class="step" data-screen="0">
           <p class="time"><b>Der Umschlag</b></p>
-          <h3 class="serif">Dein Titel, dein Name.</h3>
-          <p>Ein Umschlag in den Farben des Morgens oder der Dämmerung, mit dem Titel, den du deinem Jahr gibst. Wenn du magst, mit einer Widmung.</p>
-          <img class="inline" src="../images/v11/de/book-cover.webp" alt="Das geschlossene Buch von 2026 mit einem Umschlag in den Farben der Dämmerung" width="3000" height="2000" loading="lazy" decoding="async">
+          <h3 class="serif">Eines deiner Fotos oder der Abendhimmel.</h3>
+          <p>Oder ein Morgenhimmel oder schlichtes Leinen. Dazu ein Titel, dein Name und, wenn du magst, eine Widmung.</p>
+          <img class="inline" src="../images/v12/de/book-covers.webp" alt="Vier Umschläge für dasselbe Jahr: ein Waldfoto, Abend, Morgen und grünes Leinen" width="2400" height="1600" loading="lazy" decoding="async">
         </div>
         <div class="step" data-screen="1">
-          <p class="time"><b>Die ersten Seiten</b></p>
-          <h3 class="serif">Jeder Tag, an dem du geschrieben hast, auf einen Blick.</h3>
-          <p>Das Buch beginnt mit dem Inhalt und einem Kalender des ganzen Jahres: ein Kästchen für jeden Tag, an dem du geschrieben hast.</p>
-          <img class="inline" src="../images/v11/de/book-days.webp" alt="Der Inhalt und der Kalender aller Tage, an denen geschrieben wurde" width="3000" height="2000" loading="lazy" decoding="async">
+          <p class="time"><b>Der Stil</b></p>
+          <h3 class="serif">Derselbe Tag, dreimal anders.</h3>
+          <p>Klassisch, Roman oder Modern. Dann Farbe, Schrift und Textgröße. Während du wählst, siehst du, wie sich deine eigenen Seiten verändern.</p>
+          <img class="inline" src="../images/v12/de/book-looks.webp" alt="Derselbe Tag in den drei Stilen des Buchs: Klassisch, Roman und Modern" width="2400" height="1600" loading="lazy" decoding="async">
         </div>
         <div class="step" data-screen="2">
           <p class="time"><b>Im Inneren</b></p>
           <h3 class="serif">Ein Kapitel für jeden Monat.</h3>
-          <p>Jedes beginnt mit einem Satz von dir und damit, wie sich der Monat angefühlt hat. Dann folgen alle Tage, an denen du geschrieben hast, und jeder Abend, den du abgeschlossen hast.</p>
-          <img class="inline" src="../images/v11/de/book-chapter.webp" alt="Der Beginn des Kapitels Oktober" width="3000" height="2000" loading="lazy" decoding="async">
+          <p>Jedes beginnt mit einem Satz von dir und damit, wie sich der Monat angefühlt hat. Dann kommen deine Tage, lang oder nur eine Zeile, mit ihren Fotos und Zeichnungen.</p>
+          <img class="inline" src="../images/v12/de/book-month.webp" alt="Zwei Seiten im Oktober: Lieblingsbücher, ein Tagesabschluss mit seinen Fragen und ein Waldspaziergang mit drei Fotos und einer Aufnahme" width="2400" height="1600" loading="lazy" decoding="async">
         </div>
         <div class="step" data-screen="3">
-          <p class="time"><b>Deine Fotos</b></p>
-          <h3 class="serif">Die Bilder, wo sie hingehören.</h3>
-          <p>Fotos stehen neben den Worten, zu denen sie gehören, darunter der Tag und der Ort. Auf deinem Gerät erstellt, nie hochgeladen.</p>
-          <img class="inline" src="../images/v11/de/book-photos.webp" alt="Eine Doppelseite mit der Geschichte eines Spaziergangs und drei Herbstfotos" width="3000" height="2000" loading="lazy" decoding="async">
+          <p class="time"><b>Deine Bücher</b></p>
+          <h3 class="serif">Ein Regal für deine Jahre.</h3>
+          <p>Das Buch jedes Jahres bleibt in der App, aufgeschlagen, wo du aufgehört hast. Erstelle eins für jedes Jahr, in dem du geschrieben hast. Es entsteht auf deinem Gerät und wird nie hochgeladen.</p>
+          <img class="inline" src="../images/v12/de/book-shelf.webp" alt="Zwei Bücher in einem Regal, von 2026 und von 2025" width="1500" height="1000" loading="lazy" decoding="async">
         </div>
       </div>
       <div class="screen" aria-hidden="true">
         <div class="stack">
-          <img class="on" src="../images/v11/de/book-cover.webp" alt="" width="3000" height="2000" loading="lazy" decoding="async">
-          <img src="../images/v11/de/book-days.webp" alt="" width="3000" height="2000" loading="lazy" decoding="async">
-          <img src="../images/v11/de/book-chapter.webp" alt="" width="3000" height="2000" loading="lazy" decoding="async">
-          <img src="../images/v11/de/book-photos.webp" alt="" width="3000" height="2000" loading="lazy" decoding="async">
+          <img class="on" src="../images/v12/de/book-covers.webp" alt="" width="2400" height="1600" loading="lazy" decoding="async">
+          <img src="../images/v12/de/book-looks.webp" alt="" width="2400" height="1600" loading="lazy" decoding="async">
+          <img src="../images/v12/de/book-month.webp" alt="" width="2400" height="1600" loading="lazy" decoding="async">
+          <img src="../images/v12/de/book-shelf.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -663,5 +696,6 @@
     });
   })();
 </script>
+<script src="../book.js" defer></script>
 </body>
 </html>
